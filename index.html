@@ -1,0 +1,375 @@
+<!DOCTYPE html><script type="application/json" id="cowork-artifact-meta">
+{
+  "name": "Dreamwork",
+  "schemaVersion": 1,
+  "description": "Dreamwork — ежедневный подбор активных вакансий PR/Communications для Николая Литовкина. Обновляется автоматически каждое утро."
+}
+</script>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamwork — Nikolai</title>
+<style>
+  :root{
+    --bg:#0c0e1a; --card:#161930; --card2:#1c2040; --border:#2c3158; --text:#eef0ff; --muted:#9aa3cc;
+    --green:#34d399; --amber:#fbbf24; --gray:#9aa3cc;
+    --g1:#7c3aed; --g2:#3b82f6; --g3:#ec4899;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.55;padding:0 20px 40px;max-width:920px;margin:0 auto}
+  .hero{margin:0 -20px 26px;padding:34px 28px 30px;background:linear-gradient(120deg,var(--g1),var(--g2) 55%,var(--g3));border-radius:0 0 24px 24px}
+  .hero h1{font-size:1.7rem;letter-spacing:-.5px}
+  .hero .date{opacity:.85;font-size:.95rem;margin-top:2px}
+  .stats{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:14px;padding:8px 16px;font-weight:700;font-size:.95rem}
+  .stat small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+  h2{font-size:1.15rem;margin:30px 0 14px;display:flex;align-items:center;gap:8px}
+  h2 .pill{font-size:.7rem;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:10px;padding:2px 10px;font-weight:600}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:16px;transition:transform .15s, box-shadow .15s}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(60,70,220,.25)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .title{font-size:1.08rem;font-weight:700}
+  .company{color:var(--muted);font-size:.92rem;margin-top:2px}
+  .badge{font-size:.78rem;padding:4px 12px;border-radius:12px;font-weight:700;white-space:nowrap;background:linear-gradient(90deg,var(--g1),var(--g3));color:#fff}
+  .badge.plain{background:var(--card2);color:var(--muted);border:1px solid var(--border)}
+  .salary{margin:10px 0 4px;font-weight:700;font-size:1rem}
+  .salary.green{color:var(--green)} .salary.amber{color:var(--amber)} .salary.gray{color:var(--gray);font-weight:400;font-size:.9rem}
+  .tags{margin:6px 0}
+  .tag{display:inline-block;font-size:.76rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:3px 10px;margin:2px 5px 2px 0;color:var(--muted)}
+  .fit{font-size:.9rem;opacity:.93;margin:10px 0}
+  .actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .btn{border:none;cursor:pointer;border-radius:12px;padding:9px 16px;font-size:.88rem;font-weight:700;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:opacity .15s}
+  .btn:hover{opacity:.88}
+  .btn-primary{background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff}
+  .btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+  .letter-box{display:none;margin-top:14px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px}
+  .letter-box.open{display:block}
+  .letter-box textarea{width:100%;min-height:230px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:inherit;font-size:.9rem;line-height:1.5;resize:vertical}
+  .letter-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .hint{font-size:.78rem;color:var(--muted);margin-top:8px}
+  .spinner{font-size:.88rem;color:var(--muted)}
+  .empty-note{color:var(--muted);font-size:.9rem;font-style:italic;padding:10px 4px}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--g1),var(--g2));color:#fff;padding:10px 22px;border-radius:14px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99}
+  .toast.show{opacity:1}
+  footer{margin-top:36px;border-top:1px solid var(--border);padding-top:14px;font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🎯 Dreamwork — Nikolai</h1>
+  <div class="date">Воскресенье, 14 июня 2026</div>
+  <div class="stats">
+    <div class="stat">2<small>новых сегодня</small></div>
+    <div class="stat">4<small>вчера · активны</small></div>
+    <div class="stat">1<small>международная</small></div>
+  </div>
+</div>
+
+<h2>🆕 Новые за сегодня</h2>
+<div id="sec-new"></div>
+
+<h2>📅 Вчера · всё ещё активны</h2>
+<div id="sec-yday"></div>
+
+<h2>🌍 Международные / Remote</h2>
+<div id="sec-intl"></div>
+<p class="empty-note">Поиск по международным площадкам (web3.career, cryptojobslist, Glassdoor, builtin) за сегодня новых верифицируемых Russia-friendly senior-PR ролей не дал: открытые позиции для русскоязычных в крипто/гейминге сейчас — это SMM, community и customer support, а не PR-менеджмент. Единственная подтверждённая удалённая PR-вакансия с приёмом кандидатов из любой страны — Gaijin (ниже).</p>
+
+<footer>
+  Обновлено: 14.06.2026 · Источники: hh.ru (за сутки, стр. 1–2; за 3 дня — для секции «вчера»), рекомендательные блоки hh, сайты работодателей напрямую (Gaijin — открыта, Яндекс — список рендерится JS, профильных ролей кроме исключённой «PR в Карты» не выявлено), международные площадки (web3.career, cryptojobslist, beincrypto, Glassdoor, builtin — сводки) · Верификация: hh — открыта страница каждой вакансии, пометки «в архиве» нет, зафиксированы дата публикации и описание; Gaijin — открыта форма отклика worldwide · Отсеяно по уровню/зарплате/профилю: ~40 (маркетинг, SMM, бренд, продажи, инфлюенс) · Пропущено по блок-листу: 2 (Касперский Corporate comms #134087272, Е1 Групп #134080088) · Без PR-ролей / недоступно: VK, MY.GAMES, Playrix, Wargaming, Nexters, T-Bank; Карл Фаберже (#133669443) исключён — 140 000 ₽ до вычета ниже минимума.
+  <br><br>✍️ «Написать письмо» генерирует сопроводительное письмо под вакансию — его можно отредактировать. «Скопировать + отклик» кладёт письмо в буфер обмена и открывает страницу отклика hh.ru: останется вставить (Ctrl+V) и нажать «Откликнуться».
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PROFILE = `Имя: Николай Литовкин.
+Профиль: senior PR-менеджер / пресс-служба / медиа- и контент-менеджмент.
+Опыт: 15+ лет в журналистике, международных и российских медиа, пресс-службах, B2B/B2C и IT/финтех/HoReCa проектах (RTVI 2023–2026; RT 2014–2023; РИА Новости / Валдайский клуб 2012–2014).
+Сильные стороны: медиапланы, инфоповоды, работа с Tier-1 и отраслевыми СМИ, антикризисные коммуникации, выстраивание PR-функции с нуля, продакшн контента (тексты, видео, соцсети), работа со спикерами и личным брендом, событийный PR.`;
+
+const LETTER_RULES = `Твоя задача — написать короткое, цепляющее, «человеческое» сопроводительное письмо на русском языке, которое точно попадает в запросы конкретной вакансии, проходит ATS/ИИ-скрининг hh.ru за счёт естественного использования ключевых слов из описания вакансии и не выглядит как текст, сгенерированный ИИ (без избыточной формальности, одинаковых по длине предложений, канцелярита и штампов вроде «данная вакансия заинтересовала меня»).
+Сначала проанализируй вакансию: 5–10 ключевых требований, домен, 10–20 ключевых слов. Анализ не выводи.
+Требования к письму: 3–5 абзацев по 1–3 предложения, ~700–1200 знаков; стиль живой и предметный, без канцелярита («обладаю навыками», «успешно реализовывал», «дружная команда» — запрещены); 8–15 ключевых слов из вакансии естественно, без простыни; зеркаль 2–3 формулировки работодателя; не повторяй ключевое слово чаще 3 раз. Первый абзац — позиция + хук (отрасль + тип задач). Середина — 2–3 конкретных акцента опыта под задачи вакансии, без цифр с потолка. Финал — спокойный call-to-action одним предложением. Не писать «данная компания/позиция/вакансия», не дублировать резюме, не добавлять англицизмов, которых нет в вакансии.
+Вывод: только финальный текст письма. Обращение «Здравствуйте!», 3–5 абзацев, подпись «С уважением, Николай Литовкин».`;
+
+const JOBS = {
+  intl: [
+    {id:"gaijin-pr-manager", title:"PR Manager", company:"Gaijin Entertainment (War Thunder, Enlisted)", badge:"⭐ 🌍 Remote worldwide", salary:null, salaryClass:"gray",
+     tags:["Полная удалёнка из любой страны","Гейминг / AAA-онлайн-игры","Русский + английский","Релокация опциональна (Венгрия, Кипр, ОАЭ и др.)"], lang:"en",
+     url:"https://gaijinent.com/job/pr-manager", applyUrl:"https://gaijinent.com/job/pr-manager",
+     fit:"Прямо заявлено: рассматривают кандидатов из любой точки мира, работа удалённая, нужны русский и английский. Глобальная коммуникационная стратегия, международные СМИ и блогеры, пресс-ивенты — ровно профиль Николая; единственный нюанс — захотят увидеть вовлечённость в гейминг. Проверено 14.06: вакансия открыта, форма отклика активна.",
+     desc:"PR Manager at Gaijin Entertainment (War Thunder, Enlisted). Contributing to a global communication strategy with strong digital focus; creating, generating and promoting newsworthy content from scratch — turning small ideas into viral stories; writing press releases and articles; communication with international media, bloggers and opinion leaders; organising press events; PR analytics; managing PR agencies across regions; coordinating community management. Requires 3+ years PR (preferably GameDev), gaming experience, full professional English, spoken Russian and English. Remote or office, applicants from anywhere; relocation help to Hungary, Cyprus, Germany, Dubai, Montenegro, Latvia, Armenia.",
+     letter:`Hello!
+
+I'm applying for the PR Manager position at Gaijin Entertainment. Building a global communication strategy around games that millions of people play is the kind of challenge I've spent my career preparing for.
+
+For 15+ years I've worked across international media and press offices: at RT I ran international media relations and crisis communications, working daily with Western journalists, bloggers and opinion leaders; at RTVI I led the channel's PR end to end — from newsworthy content created from scratch to press events and performance analytics. Before that I promoted the Valdai Club at RIA Novosti.
+
+Turning small ideas into stories international niche media actually want to cover is my core skill, and I write all my materials myself, in English or Russian. Both languages are native-level working tools for me.
+
+I'd be glad to discuss how my experience with international audiences can support War Thunder and Enlisted communications.
+
+Best regards,
+Nikolai Litovkin`}
+  ],
+  new: [
+    {id:"133183736", title:"PR-директор", company:"Вайр Роуп Компани (рекламное агентство полного цикла)", badge:"⭐ 🆕", salary:"от 200 000 ₽/мес на руки", salaryClass:"amber",
+     tags:["Москва · Воронцовская · гибрид","Промышленность / B2B (нефтехимия, строительство)","Director-level · опыт 7+ лет","Опубл. 14.06.2026"], lang:"ru",
+     fit:"Директорская роль в агентстве полного цикла: инфоповоды с нуля, профильные медиа и Telegram-каналы, работа с экспертами, колонки и аналитические заметки, спецпроекты без больших бюджетов. Прозрачная вилка от 200 000 ₽ на руки, требование 7+ лет закрыто. Промышленная/продуктовая повестка любит журналистский бэкграунд Николая.",
+     desc:"В рекламное агентство полного цикла требуется PR-директор; плюсом — опыт в нефтехимии, строительстве объектов, стройматериалах. Задачи: находить и формировать инфоповоды; предлагать темы, работающие на узнаваемость марки; искать интересные углы подачи (продукт, технологии, производство, рынок, тренды); работать с профильными медиа, Telegram-каналами, журналистами, экспертами; готовить инфоповоды, комментарии, короткие аналитические заметки, колонки; запускать PR-форматы и спецпроекты без больших бюджетов; искать возможности для публикаций, интервью, обзоров. Требования: PR-опыт 7+ лет, умение самостоятельно создавать инфоповоды, грамотный русский, деловые тексты, собственная сеть контактов, умение объяснять сложное простым языком. Гибрид, офис у м. Воронцовская/Калужская. Доход от 200 000 ₽ на руки.",
+     letter:`Здравствуйте!
+
+Откликаюсь на позицию PR-директора. Промышленная и продуктовая повестка — строительство, материалы, технологии — это сюжеты, которые редко лежат на поверхности: их нужно находить и подавать под верным углом, и в этом я силён.
+
+Пятнадцать лет создаю инфоповоды с нуля и довожу их до публикации. В RTVI отвечал за PR телеканала: профильные медиа, Telegram-каналы, работа с экспертами, колонки и короткие аналитические материалы. В RT девять лет вёл media relations — собственная сеть контактов среди журналистов у меня живая, а не списком из таблицы.
+
+Сложные продуктовые и технологические темы умею объяснять простым языком: это навык журналиста, а не пересказ релиза. Запускать заметные PR-форматы и спецпроекты без больших бюджетов приходилось не раз.
+
+Готов обсудить, как выстроить узнаваемость марок агентства и его клиентов в деловой и отраслевой повестке.
+
+С уважением, Николай Литовкин`},
+    {id:"133546329", title:"PR Manager / менеджер по работе с клиентами (PR-агентство)", company:"PRCo Russia (часть PRCo Group)", badge:"🆕", badgePlain:true, salary:null, salaryClass:"gray",
+     tags:["Москва · Чеховская","Luxury · мода · гостеприимство · туризм","Свободный английский","Опубл. 14.06.2026"], lang:"ru",
+     fit:"Международное агентство премиального сегмента (Лондон, Париж, Милан, Дубай): ведение клиентов, годовые PR-планы, СМИ, пресс-туры, работа со знаменитостями и лидерами мнений. Английский C2 и опыт работы с первыми лицами закрывают ключевые требования; нюанс — агентский формат и фокус на luxury/lifestyle.",
+     desc:"PRCo Russia — часть международной PRCo Group (Лондон, Париж, Милан, Мюнхен, Дубай, Саудовская Аравия, Китай), специализируется на продвижении объектов и услуг высшей категории в гостиничной сфере, элитной недвижимости и индустрии моды. Задачи: составление ежегодных PR-планов; ведение клиентов; работа со знаменитостями и лидерами мнений; организация пресс-туров; взаимодействие со СМИ. Требования: свободный английский (устный и письменный); опыт PR от 3 лет, желательно на стороне агентства; опыт автономного ведения клиентов.",
+     letter:`Здравствуйте!
+
+Откликаюсь на позицию PR Manager в PRCo. Премиальный сегмент — мода, гостеприимство, элитная недвижимость — живёт впечатлениями, а не характеристиками, и хороший PR строит именно их.
+
+За пятнадцать лет в международных и российских медиа научился вести проект целиком: от годового PR-плана до конкретной публикации. В RTVI отвечал за PR телеканала — взаимодействие со СМИ, спецпроекты, мероприятия; в RT девять лет вёл media relations и работал с первыми лицами и лидерами мнений.
+
+Английский — рабочий язык на уровне C2: свободно веду переписку, интервью и переговоры, в том числе с зарубежными редакциями, что важно для агентства с офисами в Лондоне и Дубае. Организация пресс-туров и сопровождение событий знакомы по освещению крупных форумов.
+
+Буду рад обсудить, как усилить продвижение клиентов PRCo в индустрии роскоши и путешествий.
+
+С уважением, Николай Литовкин`}
+  ],
+  yday: [
+    {id:"134013666", title:"PR-менеджер (продуктовый PR)", company:"SafeTech Group (кибербезопасность)", badge:"⭐ 📅 Best match", salary:null, salaryClass:"gray",
+     tags:["Москва · Зорге · гибрид","Кибербезопасность / ИБ · IT-вендор","Продуктовый PR","Опубл. 12.06.2026"], lang:"ru",
+     warn:"ℹ️ Вы уже откликнулись на эту вакансию (зафиксировано hh.ru — подтверждено 14.06). Вакансия по-прежнему открыта.",
+     fit:"Продуктовый PR в ИБ-вендоре: медиапланирование, инфоповоды, интеграции в исследования и рейтинги, личные контакты в профильных ИБ/ИТ-СМИ, экспертные материалы. Прямое попадание в профиль; в письме просят указать ожидаемый доход и портфолио. Верифицировано 14.06 — страница открыта.",
+     desc:"SafeTech Group — технологический лидер в инструментах безопасности для цифрового доверия на базе криптографической защиты. Задачи: формировать PR-стратегию (медиапланирование, новые форматы, спецпроекты, интеграции в исследования и рейтинги); работать со СМИ — от пресс-релизов до эксклюзивных интервью, колонок и совместных материалов; развивать связи с журналистами профильных ИБ/ИТ-изданий, расширять базу контактов; мониторить рынок, конкурентов и законодательство; писать пресс-релизы, статьи, кейсы, комментарии экспертов, контент для сайта и соцсетей; измерять результат (медиамониторинг, отчёты). Требования: опыт PR в ИБ/ИТ от 3 лет с кейсами, личные контакты в профильных СМИ, быстрый цепляющий текст, понимание рынка кибербезопасности, работа со спикерами, аналитика. В письме указать ожидаемый доход и приложить портфолио.",
+     letter:`Здравствуйте!
+
+Откликаюсь на позицию PR-менеджера (продуктовый PR) в SafeTech. Продуктовый PR в кибербезопасности — это умение превращать сложные технологии в мощные медиа-истории, и именно такие задачи я решал пятнадцать лет.
+
+В RTVI вёл PR телеканала от стратегии до конкретных публикаций: медиапланирование, инфоповоды, спецпроекты, интеграции в исследования и рейтинги. В RT девять лет выстраивал связи с журналистами технологической и деловой прессы — мои материалы выходят здесь и сейчас, а не «когда-нибудь после оплаты счёта».
+
+Понимание рынка ИБ, работа со спикерами и аналитика упоминаний у меня в ежедневной практике. Тексты — от пресс-релизов до аналитических статей — пишу сам и быстро.
+
+Ожидаемый доход и портфолио готов прислать отдельно; буду рад обсудить продуктовую повестку SafeTech.
+
+С уважением, Николай Литовкин`},
+    {id:"133288588", title:"PR-менеджер (потребительский PR + SMM)", company:"МГКЛ (Мосгорломбард)", badge:"📅", badgePlain:true, salary:null, salaryClass:"gray",
+     tags:["Москва · Площадь Ильича","Финансы B2C / ресейл · публичная компания","Потребительский PR · SMM","Опубл. 13.06.2026"], lang:"ru",
+     fit:"Публичная финансовая компания строит системный потребительский PR: PR-стратегия, СМИ и инфоповоды, отраслевые рейтинги, комментарии и интервью первых лиц, tone-of-voice и контент для конечного потребителя в связке с SMM. Опыт в B2C-услугах, медиа и работе с деловой прессой закрывает требования.",
+     desc:"МГКЛ (Мосгорломбард) — публичная компания, одна из родоначальниц ломбардного дела в России, развивает ресейл-платформу и инвестиционное направление. Ищут PR-менеджера для развития потребительского PR и SMM с опытом в финансовых B2C-услугах и ретейле. Задачи: разработка и реализация PR-стратегии; работа со СМИ и генерация инфоповодов (публикации, комментарии, интервью); участие в отраслевых обзорах и рейтингах, продвижение экспертности (комментарии, интервью первых лиц, конференции); генерация контента для конечного потребителя и поддержка tone-of-voice бренда; взаимодействие с ресейл-платформой и инвестициями; управление работой подрядчиков. Требования: опыт в потребительском PR и SMM, B2C-финуслуги/ретейл.",
+     letter:`Здравствуйте!
+
+Откликаюсь на позицию PR-менеджера МГКЛ. Финансовый ритейл и ресейл — повестка, где доверие потребителя стоит дороже рекламы, а потребительский PR работает на знание бренда напрямую.
+
+В RTVI и RT пятнадцать лет занимался тем, что описано: PR-стратегия, работа со СМИ и генерация инфоповодов — публикации, комментарии, интервью первых лиц, участие в отраслевых обзорах и рейтингах. Экспертность компании умею продвигать через конференции и точечные комментарии.
+
+Контент для конечного потребителя и tone-of-voice бренда вёл в связке с SMM: понимаю, как медийная и социальная повестки усиливают друг друга. Опыт в B2C-услугах и медиа есть.
+
+Буду рад обсудить, как выстроить системный потребительский PR и усилить знание бренда МГКЛ на рынке.
+
+С уважением, Николай Литовкин`},
+    {id:"133046278", title:"Старший PR-менеджер", company:"Zielinski & Rozen (артизанальный парфюмерный дом)", badge:"📅", badgePlain:true, salary:null, salaryClass:"gray",
+     tags:["Москва · Курская","Премиальный lifestyle / beauty","Русский + английский","Опубл. 12.06.2026"], lang:"ru",
+     fit:"Парфюмерный дом с историей с 1905 года: PR-стратегия, спецпроекты и мероприятия, СМИ, influencer marketing, пресс-материалы, продюсирование съёмок. Живая база контактов среди журналистов и Telegram-каналов и английский C2 закрывают требования; среда, где PR строится на нарративе.",
+     desc:"Zielinski & Rozen — артизанальный парфюмерный дом, ведущий отсчёт с 1905 года, с международной ДНК (Старый Яффо). Задачи: участие в разработке и реализация PR-стратегии; разработка и реализация специальных проектов и мероприятий; эффективное взаимодействие со СМИ; influencer marketing; написание пресс-материалов; создание презентаций, отчётов и креативных рассылок; взаимодействие с SMM; помощь в продюсировании фото- и видеосъёмок. Требования: высшее образование (журналистика, PR), опыт от 3 лет, опыт работы с блогерами, наработанная база контактов среди журналистов, инфлюенсеров и администраторов Telegram-каналов, свободные русский и английский.",
+     letter:`Здравствуйте!
+
+Откликаюсь на позицию старшего PR-менеджера Zielinski & Rozen. Парфюмерный дом с историей с 1905 года — это бренд-нарратив, где каждая публикация и съёмка работают на легенду, а не на скидку.
+
+В RTVI вёл PR телеканала: разработка и реализация PR-стратегии, специальные проекты и мероприятия, эффективное взаимодействие со СМИ. Пресс-материалы, презентации и креативные рассылки пишу сам. В RT девять лет формировал базу контактов среди журналистов, инфлюенсеров и администраторов Telegram-каналов — она живая и работает здесь и сейчас.
+
+Influencer marketing вёл в имиджевых проектах, продюсирование фото- и видеосъёмок знакомо с медийной стороны. Английский — на уровне C2, что важно для бренда с международной ДНК.
+
+С удовольствием обсужу, как развивать присутствие Zielinski & Rozen в lifestyle- и beauty-медиа.
+
+С уважением, Николай Литовкин`},
+    {id:"133261706", title:"PR-менеджер (премиальный мебельный бренд)", company:"Studia 54", badge:"📅", badgePlain:true, salary:null, salaryClass:"gray",
+     tags:["Москва · Марксистская","Премиальный lifestyle / интерьеры","Международные проекты","Опубл. 12.06.2026"], lang:"ru",
+     fit:"Премиальный мебельный бренд с международными проектами: PR-стратегия, профильные и lifestyle СМИ, инфоповоды, инфлюенсеры, спецпроекты и мероприятия. Среда, где PR строится вокруг вкуса и нарратива; закрывается опытом и двуязычными навыками Николая.",
+     desc:"Studia 54 — премиальный мебельный бренд, шоурум на Марксистской, работа над международными проектами, инхаус-команда. Задачи: разработка и реализация PR-стратегии; взаимодействие с профильными и lifestyle СМИ; создание инфоповодов; influencer-маркетинг; база контактов журналистов и Telegram-каналов; специальные проекты и мероприятия; креативные рассылки; взаимодействие с SMM. Условия: оплата нейросетей и инструментов, ДМС после испытательного срока, изучение английского из офиса. Требования: опыт PR, работа со СМИ и блогерами, живая база контактов.",
+     letter:`Здравствуйте!
+
+Откликаюсь на позицию PR-менеджера Studia 54. Премиальный мебельный бренд с международными проектами — среда, где PR строится не вокруг скидок, а вокруг вкуса, нарратива и тщательно отобранных площадок.
+
+В RTVI отвечал за PR телеканала: разработка и реализация PR-стратегии, взаимодействие с профильными и lifestyle СМИ, специальные проекты и мероприятия — полный цикл. В RT девять лет формировал и поддерживал базу контактов среди журналистов федеральных, отраслевых и Telegram-каналов.
+
+Инфоповоды умею создавать с нуля, не только обрабатывать входящие. Пресс-материалы и тексты для изданий пишу сам. С инфлюенсерами и блогерами работал в имиджевых и событийных проектах — понимаю, что ценно с обеих сторон.
+
+Готов рассказать, как вижу продвижение Studia 54 в интерьерных и деловых медиа.
+
+С уважением, Николай Литовкин`}
+  ]
+};
+
+function extractText(r){
+  if(r == null) return '';
+  if(typeof r === 'string') return r;
+  if(typeof r.text === 'string') return r.text;
+  if(typeof r.response === 'string') return r.response;
+  if(typeof r.result === 'string') return r.result;
+  if(typeof r.content === 'string') return r.content;
+  if(Array.isArray(r.content)){
+    return r.content.map(c => (typeof c === 'string' ? c : (c?.text || ''))).join('\n').trim();
+  }
+  if(r.structuredContent) return extractText(r.structuredContent);
+  return '';
+}
+
+async function copyText(text, ta){
+  // 1) Современный Clipboard API (может быть заблокирован во встроенном окне)
+  try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+  // 2) Выделить существующий textarea и скопировать через execCommand
+  try{
+    if(ta){
+      ta.focus(); ta.select();
+      const ok = document.execCommand('copy');
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+      if(ok) return true;
+    }
+  }catch(e){}
+  // 3) Временный скрытый textarea
+  try{
+    const tmp=document.createElement('textarea');
+    tmp.value=text;
+    tmp.setAttribute('readonly','');
+    tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+    document.body.appendChild(tmp);
+    tmp.focus(); tmp.select(); tmp.setSelectionRange(0, text.length);
+    const ok=document.execCommand('copy');
+    document.body.removeChild(tmp);
+    return ok;
+  }catch(e){ return false; }
+}
+
+function el(html){const d=document.createElement('div');d.innerHTML=html.trim();return d.firstChild;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function applyUrl(id){return `https://hh.ru/applicant/vacancy_response?vacancyId=${id}`;}
+function vacUrl(id){return `https://hh.ru/vacancy/${id}`;}
+
+function renderCard(job){
+  const card = el(`<div class="card">
+    <div class="card-top">
+      <div><div class="title">${job.title}</div><div class="company">${job.company}</div></div>
+      <span class="badge ${job.badgePlain?'plain':''}">${job.badge}</span>
+    </div>
+    <div class="salary ${job.salaryClass}">${job.salary||'Зарплата не указана'}</div>
+    <div class="tags">${job.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    ${job.warn?`<div class="fit" style="color:#93c5fd;font-weight:500">${job.warn}</div>`:''}
+    <div class="fit">${job.fit}</div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="${job.url||vacUrl(job.id)}" target="_blank">🔗 Вакансия</a>
+      <button class="btn btn-primary" data-act="letter">✍️ Написать письмо</button>
+      <button class="btn btn-primary" data-act="apply">🚀 Скопировать + отклик</button>
+    </div>
+    <div class="letter-box" data-letter>
+      <div class="spinner" data-status></div>
+      <textarea data-text placeholder="Сопроводительное письмо появится здесь…"></textarea>
+      <div class="letter-actions">
+        <button class="btn btn-ghost" data-act="copy">📋 Скопировать</button>
+        <button class="btn btn-ghost" data-act="regen">🔄 Перегенерировать</button>
+      </div>
+      <div class="hint">Текст можно редактировать — изменения сохраняются автоматически.</div>
+    </div>
+  </div>`);
+
+  const box = card.querySelector('[data-letter]');
+  const ta = card.querySelector('[data-text]');
+  const status = card.querySelector('[data-status]');
+  const key = 'cl2_' + job.id; // v2: письма по новому промпту; старый кэш игнорируется
+
+  const saved = localStorage.getItem(key);
+  if(saved){ ta.value = saved; }
+  else if(job.letter){ ta.value = job.letter; localStorage.setItem(key, job.letter); }
+  ta.addEventListener('input', ()=>localStorage.setItem(key, ta.value));
+
+  async function generate(force){
+    box.classList.add('open');
+    if(ta.value && !force){ status.textContent = '✅ Письмо готово — отредактируйте под себя'; return; }
+    const backup = ta.value || job.letter || '';
+    status.textContent = '⏳ Генерирую письмо…';
+    ta.value = '';
+    try{
+      const langNote = job.lang === 'en' ? 'Write the letter in English, same rules apply.' : '';
+      const prompt = `Ты — профессиональный PR-менеджер и медиаменеджер с 15+ годами опыта, пишущий сопроводительные письма для откликов на вакансии на hh.ru.
+
+ДАННЫЕ О КАНДИДАТЕ (не повторяй дословно, используй как смысловую базу, адаптируй акценты под вакансию):
+${PROFILE}
+
+ВАКАНСИЯ:
+${job.title} — ${job.company}. ${job.desc}
+
+${LETTER_RULES} ${langNote}`;
+      if(!window.cowork || typeof window.cowork.askClaude !== 'function'){
+        status.textContent = '⚠️ API генерации недоступен в этом окне. Откройте артефакт в приложении Claude (кнопка Reload вверху) и попробуйте снова.';
+        return;
+      }
+      let result;
+      try{
+        result = await window.cowork.askClaude(prompt, []);
+      }catch(e1){
+        result = await window.cowork.askClaude(prompt);
+      }
+      const text = extractText(result);
+      if(!text) throw new Error('Пустой ответ: ' + JSON.stringify(result).slice(0,300));
+      ta.value = text.trim();
+      localStorage.setItem(key, ta.value);
+      status.textContent = '✅ Готово — отредактируйте при необходимости';
+    }catch(e){
+      if(backup){
+        ta.value = backup;
+        localStorage.setItem(key, backup);
+        status.textContent = 'ℹ️ Онлайн-генерация недоступна — используется готовое письмо. Его можно править вручную или попросить новую версию в чате у Claude.';
+      }else{
+        status.textContent = '⚠️ Не удалось сгенерировать: ' + (e?.message || String(e));
+      }
+      console.error('askClaude error', e);
+    }
+  }
+
+  card.addEventListener('click', async (ev)=>{
+    const act = ev.target?.dataset?.act;
+    if(!act) return;
+    if(act==='letter') generate(false);
+    if(act==='regen') generate(true);
+    if(act==='copy'){
+      if(!ta.value){toast('Сначала сгенерируйте письмо');return;}
+      const ok = await copyText(ta.value, ta);
+      if(ok){ toast('Письмо скопировано в буфер'); }
+      else{
+        box.classList.add('open');
+        ta.focus(); ta.select();
+        toast('Автокопирование заблокировано — текст выделен, нажмите Ctrl+C');
+      }
+    }
+    if(act==='apply'){
+      if(!ta.value){ await generate(false); if(!ta.value){toast('Сгенерируйте письмо и повторите');return;} }
+      const ok = await copyText(ta.value, ta);
+      window.open(job.applyUrl||applyUrl(job.id), '_blank');
+      if(ok){ toast('Письмо в буфере — вставьте его в отклик (Ctrl+V)'); }
+      else{
+        box.classList.add('open');
+        ta.focus(); ta.select();
+        toast('Автокопирование заблокировано — текст выделен: Ctrl+C, затем вставьте в отклик');
+      }
+    }
+  });
+
+  return card;
+}
+
+JOBS.new.forEach(j=>document.getElementById('sec-new').appendChild(renderCard(j)));
+JOBS.yday.forEach(j=>document.getElementById('sec-yday').appendChild(renderCard(j)));
+JOBS.intl.forEach(j=>document.getElementById('sec-intl').appendChild(renderCard(j)));
+</script>
+</body>
+</h
